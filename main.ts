@@ -1,9 +1,9 @@
-// Titik masuk pengemasan RS Wijaya Kusuma untuk make.fun.
+// Packaging entry point for Ward 204 for make.fun.
 //
-// Tugas berkas ini sederhana dan deterministik: salin folder game/
-// dan screenshots/ ke direktori keluaran (urut nama, lewati dotfile),
-// lalu bangun dossier.json memakai pembangun resmi dari vendor.
-// Tidak ada langkah acak dan tidak ada akses jaringan di sini.
+// This file's job is simple and deterministic: copy the game/ and
+// screenshots/ folders to the output directory (sorted by name,
+// skipping dotfiles), then build dossier.json with the official
+// builder from vendor. No random steps and no network access here.
 
 import { copyFileSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -13,9 +13,9 @@ import { buildDossier } from './vendor/makefun-game.ts';
 const here = dirname(fileURLToPath(import.meta.url));
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-// Salin satu pohon folder secara rekursif. Entri diurutkan menurut
-// nama supaya hasil salinan selalu sama dari satu jalan ke jalan
-// berikutnya, dan berkas/folder yang diawali titik dilewati.
+// Copy one folder tree recursively. Entries are sorted by name so
+// the copy is identical from one run to the next, and files/folders
+// starting with a dot are skipped.
 function copyTree(sourceDir: string, targetDir: string): void {
   if (!existsSync(sourceDir)) return;
   mkdirSync(targetDir, { recursive: true });
