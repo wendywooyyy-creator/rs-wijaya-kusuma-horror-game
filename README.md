@@ -96,3 +96,9 @@ diposisikan pada adegan itu.
 
 MIT — lihat berkas `LICENSE`. Sprite pocong dan kuntilanak adalah
 karya original yang dibuat untuk entri ini.
+
+
+## Perbaikan 21 Des — cahaya adalah risiko
+- Senter tiga tingkat (F): terang menarik hantu lebih cepat, redup samar, mati menyembunyikan pemain tetapi kewarasan turun.
+- Hantu adaptif belajar kebiasaan pemain (pelari, penyuka terang, penyembunyi, pembanting pintu) dan HUD menampilkan yang mereka pelajari.
+- HUD vital: detak jantung BPM, meter suara, status keterlihatan senter, kewarasan, baterai, stamina, nyawa, kunci.
